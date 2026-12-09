@@ -108,8 +108,31 @@ def add_temporal_features(df):
     df["Hour"] = datetime.dt.hour.astype("Int64")
 
     df["Day_of_Week"] = datetime.dt.day_name()
-    df["Day_of_Week_Num"] = datetime.dt.dayofweek.astype("Int64")
+    df["Day_of_Week_Num"] = datetime.dt.day_of_week.astype("Int64")
 
     df["Is_Weekend"] = df["Day_of_Week_Num"].ge(5)
 
     return df
+
+# Calculate Temporal Distribution
+def calculate_temporal_distribution(df, time_column, normalize=False):
+    """
+    Calculate temporal distributions by incident type.
+
+    Takes in the crime dataset containing Incident_Type and temporal feature columns, and a Temporal column used for grouping. Additionally, it has a normalize indicator. If True, it returns proportions within each incident type. Otherwise, return incident counts.
+
+    Overall, it returns a pivot table with incident types as rows and temporal categories as columns.
+    """
+    distribution = (
+        df.groupby(["Incident_Type", time_column])
+        .size()
+        .unstack(fill_value=0)
+    )
+
+    if normalize:
+        distribution = distribution.div(
+            distribution.sum(axis=1),
+            axis=0
+        )
+
+    return distribution
