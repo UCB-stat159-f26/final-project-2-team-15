@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from scripts.crime_functions import clean_crime_data, add_temporal_features, calculate_temporal_distribution
+from scripts.crime_functions import clean_crime_data, add_temporal_features, calculate_temporal_distribution, calculate_spatial_distribution
 
 # Sample Datasets
 @pytest.fixture
@@ -37,6 +37,19 @@ def sample_temporal_data():
             "Theft"
         ],
         "Hour": [8, 8, 12, 8, 12, None]
+    })
+
+@pytest.fixture
+def sample_spatial_data():
+    return pd.DataFrame({
+        "ZIP_Code": [
+            "94704", "94704", "94704",
+            "94703", "94703", "94703"
+        ],
+        "Incident_Type": [
+            "Theft", "Theft", "Burglary",
+            "Theft", "Vandalism", "Vandalism"
+        ]
     })
 
 def test_clean_crime_data(sample_crime_data):
@@ -97,11 +110,7 @@ def test_add_temporal_features(sample_crime_data):
     assert "Hour" not in cleaned.columns
 
 def test_calculate_temporal_distribution(sample_temporal_data):
-    result = calculate_temporal_distribution(
-        sample_temporal_data,
-        time_column="Hour",
-        normalize=True
-    )
+    result = calculate_temporal_distribution(sample_temporal_data, time_column="Hour", normalize=True)
 
     assert result.loc["Theft", 8] == pytest.approx(2 / 3)
     assert result.loc["Theft", 12] == pytest.approx(1 / 3)
@@ -109,5 +118,15 @@ def test_calculate_temporal_distribution(sample_temporal_data):
     assert result.loc["Burglary", 12] == pytest.approx(0.5)
 
     # Each incident type's proportions should sum to 1
+    for row_sum in result.sum(axis=1):
+        assert row_sum == pytest.approx(1.0)
+
+def test_calculate_spatial_distribution(sample_spatial_data):
+    result = calculate_spatial_distribution(sample_spatial_data, normalize=True)
+
+    assert result.loc["94704", "Theft"] == pytest.approx(2 / 3)
+    assert result.loc["94704", "Burglary"] == pytest.approx(1 / 3)
+    assert result.loc["94703", "Vandalism"] == pytest.approx(2 / 3)
+
     for row_sum in result.sum(axis=1):
         assert row_sum == pytest.approx(1.0)

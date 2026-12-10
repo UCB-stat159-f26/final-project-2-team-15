@@ -136,3 +136,22 @@ def calculate_temporal_distribution(df, time_column, normalize=False):
         )
 
     return distribution
+
+# Similarly, Calculate Spatial Distribution
+def calculate_spatial_distribution(df, spatial_column="ZIP_Code", normalize=False):
+    """
+	Same feature as the temporal distribution, but for spatial columns here in this function.
+    """
+    distribution = (
+        df.groupby([spatial_column, "Incident_Type"])
+        .size()
+        .unstack(fill_value=0)
+    )
+
+    if normalize:
+        distribution = distribution.div(
+            distribution.sum(axis=1),
+            axis=0
+        )
+
+    return distribution
