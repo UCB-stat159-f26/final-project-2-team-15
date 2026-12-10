@@ -1,0 +1,24 @@
+name: final-project-env
+channels:
+  - conda-forge
+dependencies:
+# Python
+  - pandas
+  - numpy
+  - matplotlib
+  - seaborn
+  - geopandas
+
+# R
+  - r-base
+  - r-tidyverse
+  - r-ggplot2
+  - r-dplyr
+
+# Make & ipkernal & pytest
+  - make
+  - ipykernel
+  - r-irkernel
+  - jupyter
+  - pytest
+prefix: /home/jovyan/.local/share/envs/final-project-env
