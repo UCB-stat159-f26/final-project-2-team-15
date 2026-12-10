@@ -1,0 +1,22 @@
+This document records any prompts and output from AI companions used to complete the project.
+
+The authors utilized ChatGPT (OpenAI) to assist in drafting analytic code used for graphic replication. All AI-assisted code was manually reviewed, debugged, and validated by the authors. No synthetic data or unverified automated processing was used in the process.
+
+1. 
+Prompt: How do I create a heatmap where each block contains its results?
+Output:
+sns.heatmap(
+    type_daily_prop * 100,
+    cmap="RdBu_r",
+    center=100 / 7,
+    vmin=11,
+    vmax=17,
+    annot=True,
+    fmt=".1f",
+    ax=ax,
+    cbar_kws={
+        "label": "Percentage of Cases Within Incident Type"
+    }
+)
+
+2.
