@@ -20,3 +20,35 @@ sns.heatmap(
 )
 
 2.
+Prompt: How do I label each polygon with its ZIP code?
+Output:
+for _, row in zip_map.iterrows():
+
+    point = row.geometry.representative_point()
+
+    ax.annotate(
+        row["ZIP_Code"],
+        xy=(point.x, point.y),
+        ha="center",
+        va="center",
+        fontsize=8,
+        path_effects=[
+            pe.withStroke(linewidth=2, foreground="white")
+        ]
+    )
+
+3.
+Prompt: How do I add percentage labels to the stacked bar chart, but avoid labeling very small percentages?
+Output:
+for container in ax.containers:
+    labels = [
+        f"{value:.1f}%" if value >= 5 else ""
+        for value in container.datavalues
+    ]
+
+    ax.bar_label(
+        container,
+        labels=labels,
+        label_type="center",
+        fontsize=8
+    )
