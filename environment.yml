@@ -14,6 +14,8 @@ dependencies:
   - r-tidyverse
   - r-ggplot2
   - r-dplyr
+  - r-mass
+  - r-testthat
 
 # Make & ipkernal & pytest
   - make
