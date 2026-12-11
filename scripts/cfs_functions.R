@@ -69,6 +69,11 @@ BERKELEY_TZ <- "America/Los_Angeles"
 clean_cfs <- function(df, start_year = 2015) {
   df <- .standardize_columns(df)
 
+  # some text columns have extra spaces at the end (e.g. "911 Call   "), so trim them
+  text_cols <- intersect(c("Call_Type", "Source", "Progress", "Dispositions",
+                           "Block_Address", "City"), names(df))
+  for (col in text_cols) df[[col]] <- trimws(df[[col]])
+
   df$Incident_Number <- as.character(df$Incident_Number)
   zip <- suppressWarnings(as.integer(as.character(df$ZIP_Code)))
   df$ZIP_Code <- ifelse(is.na(zip), NA_character_, as.character(zip))
