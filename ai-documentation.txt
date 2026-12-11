@@ -52,3 +52,35 @@ for container in ax.containers:
         label_type="center",
         fontsize=8
     )
+
+Shiyi:
+The author used Claude (Anthropic) to help debug R code, investigate statistical warnings, and look up semester dates in the UC Berkeley Registrar’s published academic calendars. The author reviewed and ran all AI-assisted code and checked the results.
+
+1.
+Prompt:
+Error in `mutate()`:
+ℹ In argument: `Week = floor_date(Date, "week")`.
+Caused by error in `floor_date()`:
+! could not find function "floor_date"
+Output:
+mutate(Week = lubridate::floor_date(Date, "week")) %>%
+
+2.
+Prompt:
+Warning message in chisq.test(table(campus$Term, campus$Priority)):
+"Chi-squared approximation may be incorrect"
+Output:
+campus <- cfs %>%
+  filter(Near_Campus) %>%
+  mutate(Priority_grp = if_else(Priority %in% c("Level 5", "Level 6", "Level 9"),
+                                "Other", Priority))
+
+3.
+Prompt:
+Warning message in theta.ml(Y, mu, sum(w), w, limit = control$maxit, trace = control$trace > :
+"iteration limit reached"
+Warning message in sqrt(1/i):
+"NaNs produced"
+Output:
+nb_fit <- glm.nb(Count ~ In_Session * Near_Campus + Weekday + Month, data = daily,
+                 control = glm.control(maxit = 100))
