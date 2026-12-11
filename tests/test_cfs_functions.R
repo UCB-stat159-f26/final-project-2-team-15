@@ -26,7 +26,7 @@ fake <- data.frame(
   `Call Type` = c("CFS 415 - Disturbance", "CFS 1033A - Audible Alarm",
                   "CFS 242 - Battery", "CFS 242 - Battery",
                   "CFS 484 - Theft", "CFS 415 - Disturbance"),
-  Source = c("911 Call", "Telephone", "911 Call", "911 Call", "Telephone", "Telephone"),
+  Source = c("911 Call   ", "Telephone", "911 Call", "911 Call", "Telephone", "Telephone"),
   Priority = c("Level 2", "Level 3", "Level 1F", "Level 1F", "Level 2", "Level "),
   `ZIP Code` = c(94704, 94707, 94704, 94704, 94702, NA),
   check.names = FALSE, stringsAsFactors = FALSE
@@ -41,6 +41,8 @@ test_that("clean_cfs drops bad rows and fixes column names", {
   expect_equal(nrow(clean), 4)
   expect_true("Call_Type" %in% names(clean))
   expect_false("" %in% names(clean))
+  # "911 Call   " in the fake data should lose its extra spaces
+  expect_setequal(clean$Source, c("911 Call", "Telephone"))
 })
 
 test_that("clean_cfs fixes priority labels", {
