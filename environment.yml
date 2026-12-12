@@ -1,16 +1,18 @@
 name: final-project-env
+
 channels:
   - conda-forge
+
 dependencies:
-# Python
+  # Python
   - python=3.12
   - pandas
   - numpy
-  - matplotlib
+  - matplotlib-base
   - seaborn
   - geopandas
 
-# R
+  # R
   - r-base
   - r-tidyverse
   - r-ggplot2
@@ -18,9 +20,12 @@ dependencies:
   - r-mass
   - r-testthat
 
-# Make & ipkernal & pytest
-  - make
+  # Jupyter and notebook execution
+  - jupyterlab
+  - nbconvert
   - ipykernel
   - r-irkernel
-  - jupyter
+
+  # Build automation and testing
+  - make
   - pytest
