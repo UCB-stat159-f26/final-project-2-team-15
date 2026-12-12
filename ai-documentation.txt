@@ -1,6 +1,7 @@
 This document records any prompts and output from AI companions used to complete the project.
 
-The authors utilized ChatGPT (OpenAI) to assist in drafting analytic code used for graphic replication. All AI-assisted code was manually reviewed, debugged, and validated by the authors. No synthetic data or unverified automated processing was used in the process.
+Ivan:
+The author utilized ChatGPT (OpenAI) to assist in drafting analytic code used for graphic replication. All AI-assisted code was manually reviewed, debugged, and validated by the authors. No synthetic data or unverified automated processing was used in the process.
 
 1. 
 Prompt: How do I create a heatmap where each block contains its results?
@@ -84,3 +85,59 @@ Warning message in sqrt(1/i):
 Output:
 nb_fit <- glm.nb(Count ~ In_Session * Near_Campus + Weekday + Month, data = daily,
                  control = glm.control(maxit = 100))
+
+
+
+Leyao:
+The author used ChatGPT (OpenAI) to assist with debugging Python code, identifying data inconsistencies, improving visualizations, and troubleshooting the reproducible computational workflow. AI assistance was also used to improve code organization and documentation. The author reviewed the suggested code, executed the analysis, and examined the generated results.
+
+1.
+Prompt: How do I remove unnecessary leading and trailing whitespace from categorical variables in a pandas DataFrame?
+
+Output:
+```python
+for col in df.select_dtypes(include=["object", "string"]).columns:
+    df[col] = df[col].str.strip()
+```
+
+2.
+Prompt: How do I count distinct incidents associated with each racial group without counting repeated incident records?
+
+Output:
+```python
+race_denominators = (
+    df.groupby("Race")["Incident Number"]
+    .nunique()
+    .reset_index(name="race_incident_count")
+)
+```
+
+3.
+Prompt: How do I save a pandas-generated bar chart as a high-resolution image?
+
+Output:
+```python
+fig = ax.get_figure()
+fig.tight_layout()
+fig.savefig(
+    OUTPUT_DIR / "force_levels_by_race.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+```
+
+4.
+Prompt: Why does the notebook produce a NameError when executed through the Makefile, even though it previously worked in Jupyter?
+
+Output:
+Jupyter may retain variables from previously executed cells. Executing a notebook through nbconvert starts a fresh kernel, requiring all variables to be defined before they are referenced. The undefined variable `race_counts` was replaced with the appropriate DataFrame, `race_denominators`.
+
+5.
+Prompt: How can I reduce unnecessary dependencies in the Conda environment and troubleshoot missing package files?
+
+Output:
+Replace `matplotlib` with `matplotlib-base` and the `jupyter` metapackage with `jupyterlab` and `nbconvert` to reduce unnecessary graphical interface dependencies. Use the following command to diagnose missing package files and environment inconsistencies:
+
+```bash
+conda doctor -n final-project-env
+```
