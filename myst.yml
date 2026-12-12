@@ -12,7 +12,6 @@ project:
     content: CC-BY-4.0
   exclude:
     - instructions.md
-    - notebooks/01_use_of_force_audit.ipynb
   toc:
     - file: main.ipynb
     - title: Crime Analysis
