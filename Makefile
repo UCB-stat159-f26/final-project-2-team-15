@@ -1,11 +1,14 @@
-.PHONY: main crime crime-temporal crime-spatial test-crime cfs cfs-priority cfs-campus test-cfs
+.PHONY: main crime crime-temporal crime-spatial test-crime cfs cfs-priority cfs-campus test-cfs uof uof-audit uof-race uof-location test-uof
  
 all: main
  
-main: crime cfs dataset3
+main: crime cfs uof
 	jupyter nbconvert \
 		--to notebook --execute --inplace \
 		main.ipynb
+
+env:
+	conda env create -f environment.yml
  
 # Crime Data Analysis
 crime: crime-temporal crime-spatial
@@ -38,3 +41,24 @@ cfs-campus:
  
 test-cfs:
 	Rscript -e 'testthat::test_file("tests/test_cfs_functions.R")'
+
+# Use of Force Analysis
+uof: uof-audit uof-race uof-location
+
+uof-audit:
+	cd notebooks && jupyter nbconvert \
+		--to notebook --execute --inplace \
+		use_of_force_audit.ipynb
+
+uof-race:
+	cd notebooks && jupyter nbconvert \
+		--to notebook --execute --inplace \
+		use_of_force_levels_by_race.ipynb
+
+uof-location:
+	cd notebooks && jupyter nbconvert \
+		--to notebook --execute --inplace \
+		use_of_force_by_location.ipynb
+
+test-uof:
+	python -m pytest tests/test_use_of_force_functions.py -v
