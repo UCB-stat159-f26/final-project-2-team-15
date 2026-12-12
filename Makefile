@@ -69,7 +69,7 @@ test-uof:
 clean:
 	rm -rf outputs/crime/
 	rm -rf outputs/cfs/
-	rm -rf outputs/use_of_force/、
+	rm -rf outputs/use_of_force/
 
 # Run All Tests
 test: test-crime test-cfs test-uof
