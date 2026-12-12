@@ -216,3 +216,30 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# R session files
+.Rhistory
+.Rapp.history
+.RData
+.Ruserdata
+.Renviron
+
+# RStudio
+.Rproj.user/
+
+# R temporary outputs
+Rplots.pdf
+Rplots.png
+
+# MyST website build files
+_build/
+.myst/
+
+# Node.js dependencies
+node_modules/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
