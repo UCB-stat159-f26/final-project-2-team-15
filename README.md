@@ -69,6 +69,15 @@ If the environment already exists, update it with:
 conda env update --name final-project-env --file environment.yml
 ```
 
+### Run with Binder
+
+Alternatively, readers can launch an interactive Jupyter
+environment using the Binder badge at the top of this
+README. Binder installs the project dependencies specified
+in `environment.yml`, allowing readers to explore and
+execute the analysis notebooks without installing the
+environment locally.
+
 ## Run the analyses
 
 Run the following commands from the repository root with the environment activated.
