@@ -1,7 +1,7 @@
 # Berkeley Police Data Analysis
 
 STAT 159 Final Project 
-Author: Ivan Chan, Shiyi Yuan, Joyce Huang
+Author: Ivan Chan, Shiyi Yuan, Leyao Huang
 
 We use public records from the Berkeley Police Transparency Hub to study when and where incidents are recorded, how calls for service are prioritized, and how those calls vary near UC Berkeley during the academic year. The project also includes a Use of Force component. The [main report](main.ipynb) presents the research questions, figures, findings, and limitations.
 
@@ -11,7 +11,7 @@ We use public records from the Berkeley Police Transparency Hub to study when an
 | --- | --- | --- |
 | Calls for Service | Shiyi Yuan | Examines how high-priority calls vary by incident type and reporting channel, and compares call volume and priority near campus with the rest of Berkeley. |
 | Crime | Ivan Chan | Examines how recorded incident types are distributed by hour, day of week, and ZIP code. |
-| Use of Force | Joyce | The source dataset is included. The analysis notebook is pending integration into this version. |
+| Use of Force | Leyao Huang | The source dataset is included. The analysis notebook is pending integration into this version. |
 
 See [Contributions and Reflections](contributions_reflections.ipynb) for individual accounts and [AI Documentation](ai-documentation.txt) for the team's use of AI tools.
 
