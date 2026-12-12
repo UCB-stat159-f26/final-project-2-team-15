@@ -3,6 +3,7 @@ channels:
   - conda-forge
 dependencies:
 # Python
+  - python=3.12
   - pandas
   - numpy
   - matplotlib
@@ -23,4 +24,3 @@ dependencies:
   - r-irkernel
   - jupyter
   - pytest
-prefix: /home/jovyan/.local/share/envs/final-project-env
