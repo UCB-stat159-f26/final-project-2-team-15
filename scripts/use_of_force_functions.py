@@ -39,6 +39,11 @@ def clean_use_of_force_data(source: DataSource) -> pd.DataFrame:
 
 
 def _require_columns(df: pd.DataFrame, columns: list[str]) -> None:
+    """Validate that the DataFrame contains all required columns.
+
+    Raises a ValueError if any required columns are missing,
+    preventing downstream errors during data processing.
+    """
     missing = [column for column in columns if column not in df.columns]
     if missing:
         raise ValueError(f"Missing required column(s): {missing}")
