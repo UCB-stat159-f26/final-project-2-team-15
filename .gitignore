@@ -243,3 +243,6 @@ node_modules/
 
 # Windows
 Thumbs.db
+
+# MyST build outputs
+_build
