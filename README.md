@@ -4,7 +4,7 @@
 
 **Authors:** Ivan Chan, Shiyi Yuan, Leyao Huang
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/https://ucb-stat159-f26.github.io/final-project-2-team-15/HEAD)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/UCB-stat159-f26/final-project-2-team-15/HEAD)
 
 **[View Project Website](https://ucb-stat159-f26.github.io/final-project-2-team-15/)**
 
