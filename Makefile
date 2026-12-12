@@ -62,3 +62,14 @@ uof-location:
 
 test-uof:
 	python -m pytest tests/test_use_of_force_functions.py -v
+
+
+.PHONY: clean test
+
+clean:
+	rm -rf outputs/crime/
+	rm -rf outputs/cfs/
+	rm -rf outputs/use_of_force/、
+
+# Run All Tests
+test: test-crime test-cfs test-uof
