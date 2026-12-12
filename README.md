@@ -4,6 +4,10 @@
 
 **Authors:** Ivan Chan, Shiyi Yuan, Leyao Huang
 
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/https://ucb-stat159-f26.github.io/final-project-2-team-15/HEAD)
+
+**[View Project Website](https://ucb-stat159-f26.github.io/final-project-2-team-15/)**
+
 ## Project overview
 
 We use public records from the Berkeley Police Transparency Hub to investigate patterns in policing and public safety in Berkeley, California. Our project examines three datasets: Crime, Calls for Service, and Use of Force.
@@ -107,6 +111,32 @@ make test-uof
 
 These tests help verify the correctness of the data processing and analysis functions used throughout the project.
 
+## Build the project website
+
+The project website is built using MyST Markdown
+and the Book Theme. The website structure and
+configuration are defined in `myst.yml`.
+
+To install MyST:
+
+​```bash
+pip install mystmd
+​```
+
+To preview the website locally:
+
+​```bash
+myst start
+​```
+
+To generate the static HTML website:
+
+​```bash
+myst build --html
+​```
+
+The generated website files are stored in `_build/`.
+
 ## Repository layout
 
 | Path | Contents |
@@ -122,6 +152,8 @@ These tests help verify the correctness of the data processing and analysis func
 | [.gitignore](.gitignore) | Files and directories excluded from version control |
 | [contributions_reflections.ipynb](contributions_reflections.ipynb) | Individual contributions and project reflections |
 | [ai-documentation.txt](ai-documentation.txt) | Documentation of AI assistance throughout the project |
+| [`myst.yml`](myst.yml) | MyST website configuration, metadata, and table of contents |
+| [`LICENSE`](LICENSE) | Licensing information for the project source code and content |
 
 ## Reproducibility
 
@@ -136,3 +168,15 @@ Git and GitHub are used for version control, collaboration, and tracking changes
 The datasets represent recorded police activity rather than a complete measure of crime, public safety, or police interactions in Berkeley. Differences in reporting practices, geographic coverage, missing values, and observation periods may affect comparisons.
 
 Our analyses are primarily descriptive and should not be interpreted as establishing causal relationships. Additional dataset-specific limitations are discussed in the main report.
+
+## License
+
+The source code developed for this project is licensed under
+the [BSD 3-Clause License](https://opensource.org/license/bsd-3-clause).
+
+The report, original figures, and written documentation are
+licensed under the [Creative Commons Attribution 4.0
+International License](https://creativecommons.org/licenses/by/4.0/).
+
+The original datasets remain subject to the licensing terms
+of their respective data providers.
