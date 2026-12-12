@@ -1,0 +1,34 @@
+version: 1
+project:
+  title: Berkeley Police Data Analysis
+  description: STAT 159 Final Project, Team 15
+  authors:
+    - name: Ivan Chan
+    - name: Shiyi Yuan
+    - name: Leyao Huang
+  github: https://github.com/UCB-stat159-f26/final-project-2-team-15
+  license:
+    code: BSD-3-Clause
+    content: CC-BY-4.0
+  exclude:
+    - instructions.md
+    - notebooks/01_use_of_force_audit.ipynb
+  toc:
+    - file: main.ipynb
+    - title: Crime Analysis
+      children:
+        - file: notebooks/crime_analysis_temporal.ipynb
+        - file: notebooks/crime_analysis_spatial.ipynb
+    - title: Calls for Service Analysis
+      children:
+        - file: notebooks/cfs_analysis_priority.ipynb
+        - file: notebooks/cfs_analysis_campus.ipynb
+    - title: Use of Force Analysis
+      children:
+        - file: notebooks/use_of_force_audit.ipynb
+        - file: notebooks/use_of_force_levels_by_race.ipynb
+        - file: notebooks/use_of_force_by_location.ipynb
+    - file: contributions_reflections.ipynb
+    - file: README.md
+site:
+  template: book-theme
